@@ -1,0 +1,226 @@
+{
+  "created_utc": "2026-12-22T17:46:07.717452+00:00",
+  "seed": 42,
+  "python": "3.13.15",
+  "sklearn": "1.10.0",
+  "dataset_sha256": "f42ad7744ecf14151c9fa3a86dfb5b24de9d7cb7ffe956ef5de242983459c77e",
+  "classes": [
+    "Assis",
+    "Debout",
+    "Allongé sur le dos",
+    "Allongé sur le côté droit",
+    "Montée des escaliers",
+    "Descente des escaliers",
+    "Debout sans bouger dans l’ascenseur",
+    "Déplacement dans l’ascenseur",
+    "Marche sur parking",
+    "Marche sur tapis à plat",
+    "Marche sur tapis incliné",
+    "Course sur tapis",
+    "Stepper",
+    "Vélo elliptique",
+    "Vélo horizontal",
+    "Vélo vertical",
+    "Rameur",
+    "Sauts",
+    "Basketball"
+  ],
+  "imus": [
+    "T",
+    "RA",
+    "LA",
+    "RL",
+    "LL"
+  ],
+  "channels": [
+    "T_acc_x",
+    "T_acc_y",
+    "T_acc_z",
+    "T_gyro_x",
+    "T_gyro_y",
+    "T_gyro_z",
+    "T_mag_x",
+    "T_mag_y",
+    "T_mag_z",
+    "RA_acc_x",
+    "RA_acc_y",
+    "RA_acc_z",
+    "RA_gyro_x",
+    "RA_gyro_y",
+    "RA_gyro_z",
+    "RA_mag_x",
+    "RA_mag_y",
+    "RA_mag_z",
+    "LA_acc_x",
+    "LA_acc_y",
+    "LA_acc_z",
+    "LA_gyro_x",
+    "LA_gyro_y",
+    "LA_gyro_z",
+    "LA_mag_x",
+    "LA_mag_y",
+    "LA_mag_z",
+    "RL_acc_x",
+    "RL_acc_y",
+    "RL_acc_z",
+    "RL_gyro_x",
+    "RL_gyro_y",
+    "RL_gyro_z",
+    "RL_mag_x",
+    "RL_mag_y",
+    "RL_mag_z",
+    "LL_acc_x",
+    "LL_acc_y",
+    "LL_acc_z",
+    "LL_gyro_x",
+    "LL_gyro_y",
+    "LL_gyro_z",
+    "LL_mag_x",
+    "LL_mag_y",
+    "LL_mag_z"
+  ],
+  "fs": 25,
+  "seconds": 5,
+  "train_subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "test_subject": 8,
+  "demo_segment": 60,
+  "model": "extra_trees",
+  "parameters": {
+    "bootstrap": false,
+    "categorical_features": null,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 3,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 48,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "inner_search": {
+    "best_params": {
+      "model__min_samples_leaf": 3,
+      "reduce__k": "all"
+    },
+    "inner": 0.9427903411734179,
+    "candidates": [
+      {
+        "model__min_samples_leaf": 1,
+        "reduce__k": 50
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "reduce__k": 150
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "reduce__k": "all"
+      },
+      {
+        "model__min_samples_leaf": 3,
+        "reduce__k": 50
+      },
+      {
+        "model__min_samples_leaf": 3,
+        "reduce__k": 150
+      },
+      {
+        "model__min_samples_leaf": 3,
+        "reduce__k": "all"
+      }
+    ],
+    "scores": [
+      0.7079431903703096,
+      0.8583947914763619,
+      0.9289709149272674,
+      0.7120467862294305,
+      0.8507083461651462,
+      0.9427903411734179
+    ]
+  },
+  "nested_loso": {
+    "name": "nested",
+    "category": "nested",
+    "model": "inner_cv",
+    "method": "none",
+    "dimension": 1335.0,
+    "imus": 5,
+    "f1": 0.946111578402903,
+    "f1_sd": 0.033132756220629375,
+    "accuracy": 0.9514254385964913,
+    "accuracy_sd": 0.027372025580384308,
+    "balanced": 0.9514254385964913,
+    "balanced_sd": 0.02737202558038432,
+    "fit_s": 125.98839231248712,
+    "fit_s_sd": 17.54617648932985,
+    "predict_s": 0.08380786249836092,
+    "predict_s_sd": 0.0218085609521918
+  },
+  "held_out_f1": 0.8814718217397307,
+  "preprocessing": {
+    "cutoff_hz": 10.0,
+    "gravity_hz": 0.3,
+    "order": 3,
+    "subwindow": 125,
+    "stride": 125
+  },
+  "features": {
+    "signals": [
+      "raw",
+      "magnitude",
+      "jerk",
+      "gravity",
+      "body"
+    ],
+    "temporal": [
+      "mean",
+      "std",
+      "p25",
+      "p75",
+      "energy",
+      "zcr",
+      "correlation"
+    ],
+    "frequency": [
+      "dominant",
+      "entropy",
+      "bands"
+    ],
+    "bands_hz": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        6,
+        12.5
+      ]
+    ]
+  }
+}

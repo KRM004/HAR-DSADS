@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr" data-local="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KinéLab · Observation DSADS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="interface/style.css">
+  <script defer src="interface/data.js"></script>
+  <script defer src="interface/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#observation" aria-label="KinéLab, accueil">
+      <svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.6">
+        <path d="M4 23l3-8M11 30l8-23M20 33l8-23M31 25l3-8"/>
+      </svg>Kiné<span>Lab</span>
+    </a>
+    <nav>
+      <a href="#observation" data-i="pulse">Observation</a>
+      <a href="#performances" data-i="chart">Performances</a>
+      <a href="#experiences" data-i="lab">Expériences</a>
+    </nav>
+    <div class="tools">
+      <button id="dataset" data-i="db">DSADS <i data-i="chevron"></i></button>
+      <button id="theme" class="icon" aria-label="Changer le thème" title="Changer le thème"></button>
+      <button id="help" class="icon" data-i="help" title="Aide" aria-label="Aide"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="page"></h1><div class="caption" id="intro"></div></div>
+    <button class="primary" id="export" data-i="download">Exporter <span>CSV</span></button>
+  </div>
+  <section id="observation">
+    <div class="filters">
+      <label class="field" data-i="run">Activité<select id="activity"></select></label>
+      <label class="field" data-i="person">Sujet<select id="subject"></select></label>
+      <label class="field" data-i="layers">Segment<select id="segment"></select></label>
+      <label class="field" data-i="cube">Capteur<select id="sensor">
+        <option>Accéléromètre</option><option>Gyroscope</option><option>Magnétomètre</option>
+      </select></label>
+    </div>
+    <div class="workbench">
+      <article class="anatomy">
+        <div class="row"><h2 data-i="scan">Position des IMU</h2><small>5 IMU</small></div>
+        <div class="stage">
+          <div class="floor"></div>
+          <img src="interface/imu.png" alt="Silhouette humaine de face" draggable="false">
+          <div id="points"></div>
+        </div>
+        <div class="bodyfoot" data-i="pointer">Sélectionnez une zone du corps</div>
+      </article>
+      <article id="scope" class="panel">
+        <div class="row">
+          <h2 id="chartTitle"></h2>
+          <div class="chartTools">
+            <div class="switch"><button id="timeMode" aria-pressed="true">Temporel</button><button id="freqMode" aria-pressed="false">Spectre</button></div>
+            <button id="expand" class="icon" data-i="expand" title="Agrandir" aria-label="Agrandir le graphique"></button>
+          </div>
+        </div>
+        <div class="row legends">
+          <div id="axes"></div>
+          <span id="unit"></span>
+        </div>
+        <div id="plot" role="img" aria-label="Graphique des trois axes">
+          <svg id="graph"></svg><svg id="cursor"></svg>
+        </div>
+        <div class="player">
+          <button id="play" class="icon" aria-label="Lecture"></button>
+          <button id="reset" class="icon" data-i="reset" title="Revenir au début" aria-label="Revenir au début"></button>
+          <div class="clock"><b id="time"></b> <span>/ 5,00 s</span></div>
+          <input type="range" id="seek" min="0" step="0.01" max="5" aria-label="Position de lecture">
+          <select id="speed" aria-label="Vitesse de lecture"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+        </div>
+      </article>
+    </div>
+    <div id="metrics" class="cards"></div>
+    <div class="panel details" id="prediction"></div>
+  </section>
+  <section id="performances" hidden>
+    <div class="filters">
+      <label class="field" data-i="lab">Scénario<select id="scenario"></select></label>
+      <label class="field" data-i="person">Sujet de test<select id="fold"></select></label>
+    </div>
+    <div class="cards" id="scores"></div>
+    <div class="performance">
+      <article class="panel"><h2>Matrice de confusion</h2><p>Lignes réelles · colonnes prédites</p><div id="matrix"></div><div id="cellInfo" aria-live="polite"></div></article>
+      <article class="panel"><h2>F1 par activité</h2><p>Du score le plus faible au plus élevé</p><div id="classes"></div></article>
+    </div>
+  </section>
+  <section id="experiences" hidden>
+    <div class="filters">
+      <label class="field" data-i="layers">Famille<select id="family"></select></label>
+      <label class="field" data-i="chart">Trier par<select id="sort"><option value="f1">F1 macro</option><option value="accuracy">Exactitude</option><option value="dimension">Dimension croissante</option><option value="predict_s">Temps de prédiction</option></select></label>
+    </div>
+    <div class="panel results"><div class="row"><h2>Comparaison des scénarios</h2><span id="count"></span></div>
+      <p>Sélectionnez un scénario pour examiner ses résultats par activité.</p>
+      <div class="scroll"><table><thead><tr><th>Scénario</th><th>Variables¹</th><th>IMU</th><th>F1 macro ± σ</th><th>Exactitude</th><th>Prédiction²</th></tr></thead><tbody id="ranking"></tbody></table></div>
+      <p>¹ Dimension moyenne après transformation. &nbsp; ² Temps moyen par pli, hors extraction.</p>
+    </div>
+  </section>
+  <footer><span>KinéLab &nbsp;·&nbsp; <a href="https://doi.org/10.24432/C5C59F" target="_blank" rel="noreferrer">DSADS — Barshan &amp; Altun · CC BY 4.0</a></span><span id="status"></span></footer>
+</main>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" class="icon" data-i="x" aria-label="Fermer"></button></div><div id="message"></div></dialog>
+<noscript>Activez JavaScript pour afficher les signaux.</noscript>
+</body>
+</html>

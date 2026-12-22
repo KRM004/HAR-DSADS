@@ -1,0 +1,122 @@
+seed: 42
+workers: 3
+paths:
+  dashboard: interface/data.js
+  archive: data/raw/dsads.zip
+  samples: data/samples/unseen.npz
+  model: models/best_model.pkl
+  metadata: models/best_model_meta.json
+  artifacts: artifacts
+dataset:
+  url: https://archive.ics.uci.edu/static/public/256/daily+and+sports+activities.zip
+  sha256: f42ad7744ecf14151c9fa3a86dfb5b24de9d7cb7ffe956ef5de242983459c77e
+  timeout: 120
+  fs: 25
+  seconds: 5
+  subjects: 8
+  segments: 60
+  activities:
+    - Assis
+    - Debout
+    - Allongé sur le dos
+    - Allongé sur le côté droit
+    - Montée des escaliers
+    - Descente des escaliers
+    - Debout sans bouger dans l’ascenseur
+    - Déplacement dans l’ascenseur
+    - Marche sur parking
+    - Marche sur tapis à plat
+    - Marche sur tapis incliné
+    - Course sur tapis
+    - Stepper
+    - Vélo elliptique
+    - Vélo horizontal
+    - Vélo vertical
+    - Rameur
+    - Sauts
+    - Basketball
+preprocessing:
+  cutoff_hz: 10.0  # null désactive le lissage
+  gravity_hz: 0.3
+  order: 3
+  subwindow: 125
+  stride: 125
+features:
+  signals: [raw, magnitude, jerk, gravity, body]
+  temporal: [mean, std, p25, p75, energy, zcr, correlation]
+  frequency: [dominant, entropy, bands]
+  bands_hz: [[0, 1], [1, 3], [3, 6], [6, 12.5]]
+models:
+  knn:
+    enabled: true
+    params: {n_neighbors: 5, weights: distance, algorithm: brute}
+    grid: {n_neighbors: [5, 11]}
+  tree:
+    enabled: true
+    params: {min_samples_leaf: 4, max_features: sqrt}
+    grid: {max_depth: [12, null]}
+  extra_trees:
+    enabled: true
+    params: {n_estimators: 48, n_jobs: 1}
+    grid: {min_samples_leaf: [1, 3]}
+  svm:
+    enabled: false
+    params: {kernel: rbf}
+    grid: {C: [1.0, 10.0], gamma: [scale, auto]}
+  logistic:
+    enabled: false
+    params: {max_iter: 2000}
+    grid: {C: [0.1, 1.0, 10.0]}
+  random_forest:
+    enabled: false
+    params: {n_estimators: 120, n_jobs: 1}
+    grid: {max_features: [sqrt, 0.15], min_samples_leaf: [1, 4]}
+  gradient_boosting:
+    enabled: false
+    params: {n_estimators: 60}
+    grid: {learning_rate: [0.05, 0.1], max_depth: [2, 3]}
+  xgboost:
+    enabled: false
+    params: {n_jobs: 1, tree_method: hist}
+    grid: {n_estimators: [50, 100], max_depth: [3, 5]}
+  lightgbm:
+    enabled: false
+    params: {n_jobs: 1, verbosity: -1}
+    grid: {num_leaves: [15, 31], n_estimators: [50, 100]}
+validation:
+  inner_folds: 3
+  anova_budgets: [50, 150, all]
+  deployment_subject: 8
+  demo_segment: 60
+  scoring: f1_macro
+experiments:
+  reference: knn
+  families: [temporal, frequency, raw, derived]
+  reduction:
+    pca: [10, 18, 50]
+    lda: [5, 10, 18]
+  selection:
+    variance: [10, 18, 50]
+    anova: [10, 18, 50]
+    mi: [10, 18, 50]
+    rfe: [10, 18, 50]
+    trees: [10, 18, 50]
+    l1: []
+    sequential: []
+  placements: [1, 2, 5]
+  tolerance: 0.02
+selectors:
+  mi_bins: 10
+  rfe_step: 0.5
+  rfe_estimator: {max_features: sqrt}
+  trees: {n_estimators: 32, n_jobs: 1}
+  l1: {C: 0.05, max_iter: 3000}
+  sequential: {n_neighbors: 5}
+report:
+  dashboard_port: 8766
+  signal_imu: T
+  signal_activities: [1, 9, 12]
+  dpi: 300
+  correlation_features: 18
+  figure_width: 9
+  figure_height: 5
