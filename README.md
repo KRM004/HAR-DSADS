@@ -1,6 +1,8 @@
-# Reconnaître une activité avec moins de capteurs
+# HAR-DSADS — Reconnaître une activité avec moins de capteurs
 
-Peut-on conserver la qualité de reconnaissance d’une personne inconnue avec une ou deux centrales inertielles, ou avec quelques dizaines de variables ? Ce projet compare les représentations de signaux DSADS, les projections et la sélection de variables sous un même protocole par sujet.
+Peut-on reconnaître 19 activités humaines à partir de capteurs portés sur le corps tout en réduisant le nombre de caractéristiques, le nombre de capteurs et le coût de calcul sans dégrader sensiblement les performances ?
+
+Ce projet compare différentes représentations des signaux DSADS, les projections et la sélection de variables. Pour évaluer la reconnaissance chez une personne inconnue, chaque expérience réserve à tour de rôle un participant entier au test.
 
 ## KinéLab · Interface d’observation
 
